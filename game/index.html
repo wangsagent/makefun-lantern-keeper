@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Lantern Keeper's Last Night — an original point and click adventure. Help Mira light the great lamp before the storm.">
+<title>The Lantern Keeper's Last Night — a point and click adventure</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene" width="1280" height="720" role="img" aria-label="The lighthouse keeper's cottage at dusk: Mira stands by the table, Old Tobin by the fire, the great lamp waiting to be lit."></canvas>
+
+    <div id="hover-label" class="hidden"></div>
+    <div id="cursor-ring" class="hidden"></div>
+
+    <div id="dialogue" class="hidden">
+      <div id="speaker"></div>
+      <div id="dialogue-text"></div>
+      <div id="dialogue-hint">click to continue &#9656;</div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <div id="inventory-bar">
+      <div id="inventory-title">Satchel</div>
+      <div id="inventory-slots"></div>
+      <div id="objective"><span id="objective-label">Goal:</span> <span id="objective-text">Light the great lamp before the storm.</span></div>
+    </div>
+
+    <div id="title-card">
+      <h1>The Lantern Keeper's Last Night</h1>
+      <p>A point &amp; click tale of oil, keys and one stubborn lighthouse.</p>
+      <p class="title-sub">Click the glowing spots to walk, look, take and talk. Click an item in your satchel, then click the world to use it.</p>
+      <button id="begin-button">Begin the evening</button>
+    </div>
+
+    <div id="ending-card" class="hidden">
+      <h1>The light is lit.</h1>
+      <p id="ending-text">The beam sweeps out over the Greyreach, and the ships turn for home.</p>
+      <p class="title-sub">Thank you for playing — Mira kept the promise.</p>
+      <button id="again-button">Play again</button>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

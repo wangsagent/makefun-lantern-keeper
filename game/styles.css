@@ -1,0 +1,249 @@
+/* The Lantern Keeper's Last Night — presentation for the cottage scene. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #14100c;
+  height: 100%;
+  overflow: hidden;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #241a12;
+  user-select: none;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  display: block;
+}
+
+.hidden { display: none !important; }
+
+/* Floating label that names the hotspot under the cursor. */
+#hover-label {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  background: rgba(20, 12, 6, 0.92);
+  color: #ffd98a;
+  border: 1px solid #b98a3e;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  transform: translate(-50%, -34px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+#cursor-ring {
+  position: absolute;
+  pointer-events: none;
+  z-index: 19;
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(255, 217, 138, 0.9);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Dialogue box across the lower scene, above the inventory strip. */
+#dialogue {
+  position: absolute;
+  left: 90px;
+  right: 90px;
+  bottom: 96px;
+  z-index: 15;
+  min-height: 96px;
+  background: linear-gradient(180deg, rgba(46, 30, 16, 0.96), rgba(28, 18, 9, 0.97));
+  border: 2px solid #b98a3e;
+  border-radius: 10px;
+  padding: 14px 22px 12px;
+  color: #f3e3c2;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+#speaker {
+  color: #ffd98a;
+  font-weight: bold;
+  font-size: 16px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+#dialogue-text {
+  font-size: 19px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+#dialogue-hint {
+  text-align: right;
+  font-size: 12px;
+  color: #c9a86a;
+  margin-top: 4px;
+}
+
+/* Small one-line message that fades near the top of the scene. */
+#toast {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  background: rgba(20, 12, 6, 0.9);
+  color: #ffe9b8;
+  border: 1px solid #b98a3e;
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-size: 16px;
+  font-style: italic;
+  white-space: nowrap;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Inventory strip along the bottom edge. */
+#inventory-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72px;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+  background: linear-gradient(180deg, #3a2718, #241708);
+  border-top: 2px solid #b98a3e;
+}
+
+#inventory-title {
+  color: #ffd98a;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+#inventory-slots {
+  display: flex;
+  gap: 8px;
+}
+
+.slot {
+  width: 52px;
+  height: 52px;
+  border: 2px solid #7a5a30;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.slot.filled { border-color: #d9a94f; background: rgba(84, 56, 20, 0.8); }
+.slot.selected {
+  border-color: #ffe9b8;
+  box-shadow: 0 0 0 2px #ffd98a, 0 0 14px rgba(255, 217, 138, 0.7);
+}
+
+.slot canvas { width: 44px; height: 44px; }
+
+.slot .slot-name {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: #e8cf9a;
+  white-space: nowrap;
+  display: none;
+}
+
+.slot.filled:hover .slot-name { display: block; }
+
+#objective {
+  margin-left: auto;
+  color: #e8cf9a;
+  font-size: 15px;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#objective-label { color: #ffd98a; font-style: normal; font-weight: bold; }
+
+/* Title and ending overlays. */
+#title-card, #ending-card {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(30, 20, 10, 0.55), rgba(10, 6, 3, 0.88));
+  color: #f3e3c2;
+  padding: 40px;
+}
+
+#title-card h1, #ending-card h1 {
+  font-size: 44px;
+  margin: 0 0 10px;
+  color: #ffd98a;
+  text-shadow: 0 2px 18px rgba(255, 190, 80, 0.45);
+  letter-spacing: 1px;
+}
+
+#title-card p, #ending-card p {
+  font-size: 19px;
+  margin: 6px 0;
+  max-width: 640px;
+  line-height: 1.5;
+}
+
+#title-card .title-sub, #ending-card .title-sub { font-size: 15px; color: #cbb27f; font-style: italic; }
+
+#begin-button, #again-button {
+  margin-top: 26px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  padding: 12px 34px;
+  border-radius: 8px;
+  border: 2px solid #ffd98a;
+  background: #6b4423;
+  color: #ffe9b8;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+#begin-button:hover, #again-button:hover { background: #8a5a2e; }
+
+#begin-button:focus-visible, #again-button:focus-visible {
+  outline: 3px solid #ffe9b8;
+  outline-offset: 3px;
+}
+
+.slot:focus-visible {
+  outline: 2px solid #ffe9b8;
+  outline-offset: 2px;
+}
